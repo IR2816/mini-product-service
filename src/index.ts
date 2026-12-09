@@ -1,4 +1,5 @@
 import { SQL } from "bun";
+import { createFetchHandler, type Product } from "./app";
 
 const db = new SQL({
   adapter: "mysql",
@@ -10,34 +11,17 @@ const db = new SQL({
   allowPublicKeyRetrieval: true,
 });
 
+const fetch = createFetchHandler(
+  async () => await db<Product[]>`
+    SELECT id, name, price
+    FROM products
+    ORDER BY id
+  `,
+);
+
 const server = Bun.serve({
   port: 3000,
-  async fetch(req) {
-    const url = new URL(req.url);
-
-    if (url.pathname === "/") {
-      return Response.json({ service: "mini-product-service", version: "2.0.0" });
-    }
-
-    if (url.pathname === "/products") {
-      try {
-        const products = await db`
-          SELECT id, name, price
-          FROM products
-          ORDER BY id
-        `;
-        return Response.json(products);
-      } catch (error) {
-        console.error("Gagal mengambil data produk:", error);
-        return Response.json(
-          { error: "Tidak dapat terhubung ke database" },
-          { status: 500 },
-        );
-      }
-    }
-
-    return Response.json({ error: "Not found" }, { status: 404 });
-  },
+  fetch,
 });
 
 console.log(`Server berjalan di port ${server.port}`);

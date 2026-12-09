@@ -17,13 +17,13 @@ Mode watch: `docker compose up --watch`
 
 Workflow `Pemeriksaan Project` berjalan setiap ada `push` atau `pull request`.
 Di runner Ubuntu, workflow mengambil kode, menyiapkan Bun 1.4.4, memasang
-dependency sesuai `bun.lock`, lalu menjalankan `bun run typecheck`. Jika salah
-satu langkah gagal, buka tab **Actions** di GitHub, pilih workflow run, lalu
-periksa log pada langkah yang gagal.
+dependency sesuai `bun.lock`, menjalankan `bun run test`, lalu memeriksa tipe
+dengan `bun run typecheck`. Jika salah satu langkah gagal, buka tab **Actions**
+di GitHub, pilih workflow run, lalu periksa log pada langkah yang gagal.
 
-Saat ini workflow hanya melakukan pemeriksaan tipe karena project belum
-memiliki test atau konfigurasi lint. Tambahkan test/lint terlebih dahulu
-sebelum menambahkan langkah pemeriksaan tersebut ke workflow.
+Test route berjalan tanpa koneksi MySQL dengan mengganti loader produk
+menggunakan fungsi tiruan. Project belum memiliki konfigurasi lint, jadi lint
+belum menjadi bagian dari workflow.
 
 ## Uji persistensi data
 

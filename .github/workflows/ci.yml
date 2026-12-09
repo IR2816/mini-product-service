@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ambil kode project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Siapkan Bun
         uses: oven-sh/setup-bun@v2
@@ -21,6 +21,9 @@ jobs:
 
       - name: Pasang dependency
         run: bun install --frozen-lockfile
+
+      - name: Jalankan test
+        run: bun run test
 
       - name: Periksa TypeScript
         run: bun run typecheck
