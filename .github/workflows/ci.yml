@@ -1,0 +1,26 @@
+name: Pemeriksaan Project
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode project
+        uses: actions/checkout@v4
+
+      - name: Siapkan Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Pasang dependency
+        run: bun install --frozen-lockfile
+
+      - name: Periksa TypeScript
+        run: bun run typecheck
